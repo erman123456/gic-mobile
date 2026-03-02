@@ -1,0 +1,3 @@
+cd lib/lang || exit
+dart update_localization.dart
+dart format localization.g.dart

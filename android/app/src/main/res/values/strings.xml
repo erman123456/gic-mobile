@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GIC</string>
+
+    <string name="facebook_app_id">697662047932151</string>
+    <string name="facebook_client_token">c1b1a0f449f9c1beaa676f110793bab5</string>
+    <string name="fb_login_protocol_scheme">fb697662047932151</string>
+</resources>

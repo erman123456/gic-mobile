@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      # Typically the builder key is just the package name, run `flutter pub run build_runner doctor` to check your config.
+      json_serializable:json_serializable:
+        generate_for:
+          include:
+            - lib/**/**_entity.dart
+      copy_with_extension_gen:copy_with_extension_gen:
+        generate_for:
+          include:
+            - lib/**/**_entity.dart

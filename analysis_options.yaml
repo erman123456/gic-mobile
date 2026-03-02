@@ -1,0 +1,16 @@
+#include: package:lint/analysis_options.yaml
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    sort_pub_dependencies: false
+
+analyzer:
+  errors:
+    missing_required_param: error
+    missing_return: error
+    must_be_immutable: error
+    sort_unnamed_constructors_first: ignore
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"

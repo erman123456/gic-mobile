@@ -1,0 +1,142 @@
+import 'dart:math' show max;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:gic_mobile/constants/colors.dart';
+import 'package:gic_mobile/shared/form_utils.dart';
+import 'package:styled_widget/styled_widget.dart';
+
+class DefaultTextFormField extends StatelessWidget {
+  final String? labelText;
+  final String? hintText;
+  final TextStyle? hintStyle;
+  final String? errorText;
+  final String? initialValue;
+  final int? maxLength;
+  final bool isLabelAsHint;
+  final bool isReadOnly;
+  final bool isRequired;
+  final bool showAsterisk;
+  final bool autofocus;
+  final bool autocorrect;
+  final VoidCallback? onTap;
+  final TextEditingController? controller;
+  final String? Function(String?)? validator;
+  final Widget? prefix;
+  final String? prefixText;
+  final Widget? suffix;
+  final Widget? suffixIcon;
+  final String? suffixText;
+  final VoidCallback? suffixOnTap;
+  final BoxConstraints? suffixIconConstraints;
+  final String? helperText;
+  final TextStyle? helperStyle;
+  final int helperMaxLines;
+  final String? counterText;
+  final int minLines;
+  final int maxLines;
+  final TextInputType inputType;
+  final List<TextInputFormatter>? inputFormatters;
+  final ValueChanged<String>? onChanged;
+  final TextCapitalization textCapitalization;
+  final FloatingLabelBehavior? floatingLabelBehavior;
+
+  const DefaultTextFormField({
+    Key? key,
+    this.labelText,
+    this.hintText,
+    this.hintStyle,
+    this.errorText,
+    this.initialValue,
+    this.maxLength,
+    this.isLabelAsHint = false,
+    this.isReadOnly = false,
+    this.isRequired = true,
+    this.controller,
+    this.onTap,
+    this.validator,
+    this.prefix,
+    this.prefixText,
+    this.suffix,
+    this.suffixIcon,
+    this.suffixText,
+    this.suffixIconConstraints,
+    this.helperText,
+    this.helperStyle,
+    this.helperMaxLines = 1,
+    this.counterText,
+    this.minLines = 1,
+    this.maxLines = 1,
+    this.inputType = TextInputType.text,
+    this.inputFormatters,
+    this.onChanged,
+    this.showAsterisk = true,
+    this.autofocus = false,
+    this.autocorrect = true,
+    this.textCapitalization = TextCapitalization.none,
+    this.suffixOnTap,
+    this.floatingLabelBehavior,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final selectedValidator =
+        validator ?? (isRequired ? FormUtils.requiredValidation : null);
+
+    final selectedLabel =
+        !isReadOnly && isRequired && showAsterisk ? '$labelText *' : labelText;
+
+    // final icon = suffixIcon != null
+    //     ? IconButton(
+    //         onPressed: suffixOnTap,
+    //         icon: suffixIcon ?? const SizedBox.shrink(),
+    //       )
+    //     : null;
+
+    final textStyle =
+        isReadOnly ? const TextStyle(color: GicColors.black3) : null;
+
+    return Theme(
+      data: Theme.of(context).copyWith(
+        colorScheme: Theme.of(context).colorScheme.copyWith(
+              primary: GicColors.orange1,
+            ),
+      ),
+      child: TextFormField(
+        initialValue: initialValue,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
+        controller: controller,
+        readOnly: isReadOnly,
+        onTap: onTap,
+        autofocus: autofocus,
+        onChanged: onChanged,
+        textCapitalization: textCapitalization,
+        minLines: minLines,
+        maxLines: max(minLines, maxLines),
+        validator: selectedValidator,
+        keyboardType: inputType,
+        inputFormatters: inputFormatters,
+        maxLength: maxLength,
+        style: textStyle,
+        decoration: InputDecoration(
+          labelText: selectedLabel,
+          contentPadding: EdgeInsets.zero,
+          floatingLabelBehavior: floatingLabelBehavior,
+          hintText: hintText,
+          hintStyle: hintStyle,
+          errorText: errorText,
+          prefix: prefix,
+          prefixText: prefixText,
+          suffix: suffix,
+          suffixIcon: suffixIcon,
+          suffixText: suffixText,
+          suffixIconConstraints: suffixIconConstraints,
+          helperText: helperText,
+          helperStyle: helperStyle,
+          helperMaxLines: helperMaxLines,
+          counterText: counterText,
+        ),
+      ).padding(vertical: 8),
+    );
+  }
+}
